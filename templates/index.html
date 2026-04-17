@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Resume Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-name">ResumeAI</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-page="analyzer">Analyzer</button>
+    <button class="nav-tab" data-page="coverletter">Cover Letter</button>
+    <button class="nav-tab" data-page="skillgap">Skill Gap</button>
+    <button class="nav-tab" data-page="interview">Interview Prep</button>
+    <button class="nav-tab" data-page="rewrite">AI Rewriter</button>
+    <button class="nav-tab" data-page="sentiment">Tone Analysis</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Powered by LLaMA 3 · RAG · NLP</div>
+  <h1 class="hero-title">AI-Powered<br/><em>Career Engine</em></h1>
+  <p class="hero-sub">From resume analysis to interview prep — built with ML & Generative AI</p>
+</header>
+
+<main class="pages-container">
+
+  <!-- PAGE 1: RESUME ANALYZER -->
+  <section class="page active" id="page-analyzer">
+    <div class="page-header">
+      <h2>Resume <span class="accent">Analyzer</span></h2>
+      <p>Upload your resume for AI-powered feedback, ATS scoring, and keyword matching.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <label class="field-label">Upload Resume (PDF)</label>
+        <div class="file-drop" id="file-drop-analyzer">
+          <div class="drop-icon">⬆</div>
+          <p>Drop PDF here or click to browse</p>
+          <input type="file" id="resume-file" accept=".pdf" hidden/>
+          <span class="file-name" id="file-name-display">No file selected</span>
+        </div>
+        <label class="field-label mt">Or paste resume text</label>
+        <textarea class="input-field" id="resume-text-input" placeholder="Paste your resume text here..." rows="6"></textarea>
+        <label class="field-label mt">Job Description (optional)</label>
+        <textarea class="input-field" id="jd-analyzer" placeholder="Paste the job description for keyword matching..." rows="5"></textarea>
+        <label class="field-label mt">Feedback Tone</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" data-tone="Strict HR">Strict HR</button>
+          <button class="toggle-btn" data-tone="Friendly Mentor">Friendly Mentor</button>
+        </div>
+        <button class="btn-primary" id="btn-analyze">
+          <span class="btn-icon">◈</span> Analyze Resume
+        </button>
+      </div>
+      <div class="card results-card" id="analyzer-results" style="display:none">
+        <div class="score-ring-wrapper">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(99,102,241,0.15)" stroke-width="10"/>
+            <circle id="score-circle" cx="60" cy="60" r="50" fill="none" stroke="url(#scoreGrad)" stroke-width="10"
+                    stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-center">
+            <span class="score-num" id="score-num">—</span>
+            <span class="score-label">/10</span>
+          </div>
+        </div>
+        <div id="result-sections"></div>
+      </div>
+    </div>
+    <div class="loader" id="loader-analyzer" style="display:none">
+      <div class="loader-dots"><span></span><span></span><span></span></div>
+      <p>LLaMA 3 is analyzing your resume…</p>
+    </div>
+  </section>
+
+  <!-- PAGE 2: COVER LETTER -->
+  <section class="page" id="page-coverletter">
+    <div class="page-header">
+      <h2>Cover Letter <span class="accent">Generator</span></h2>
+      <p>AI-crafted cover letters using zero-shot &amp; few-shot prompting techniques.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <label class="field-label">Resume Text</label>
+        <textarea class="input-field" id="cl-resume" rows="7" placeholder="Paste your resume here..."></textarea>
+        <label class="field-label mt">Job Description</label>
+        <textarea class="input-field" id="cl-jd" rows="5" placeholder="Paste the job description..."></textarea>
+        <label class="field-label mt">Letter Tone</label>
+        <select class="input-field" id="cl-tone">
+          <option value="professional">Professional</option>
+          <option value="enthusiastic">Enthusiastic</option>
+          <option value="concise">Concise & Direct</option>
+          <option value="creative">Creative</option>
+        </select>
+        <button class="btn-primary" id="btn-coverletter">
+          <span class="btn-icon">✦</span> Generate Cover Letter
+        </button>
+      </div>
+      <div class="card">
+        <div class="loader" id="loader-cl" style="display:none">
+          <div class="loader-dots"><span></span><span></span><span></span></div>
+          <p>Generating your cover letter…</p>
+        </div>
+        <div id="cl-output" class="text-output" style="display:none"></div>
+        <button class="btn-secondary" id="btn-copy-cl" style="display:none">Copy to Clipboard</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: SKILL GAP ANALYZER -->
+  <section class="page" id="page-skillgap">
+    <div class="page-header">
+      <h2>Skill Gap <span class="accent">Analyzer</span></h2>
+      <p>Uses classification & evaluation metrics to map your skills against job requirements.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <label class="field-label">Resume Text</label>
+        <textarea class="input-field" id="sg-resume" rows="7" placeholder="Paste your resume here..."></textarea>
+        <label class="field-label mt">Job Description</label>
+        <textarea class="input-field" id="sg-jd" rows="6" placeholder="Paste the job description..."></textarea>
+        <button class="btn-primary" id="btn-skillgap">
+          <span class="btn-icon">◎</span> Analyze Skill Gap
+        </button>
+      </div>
+      <div class="card">
+        <div class="loader" id="loader-sg" style="display:none">
+          <div class="loader-dots"><span></span><span></span><span></span></div>
+          <p>Running skill classification…</p>
+        </div>
+        <div id="sg-results" style="display:none">
+          <div class="match-meter">
+            <div class="match-label">Match Score</div>
+            <div class="match-bar-wrap">
+              <div class="match-bar-fill" id="sg-match-bar"></div>
+            </div>
+            <div class="match-pct" id="sg-match-pct">0%</div>
+          </div>
+          <div class="skills-grid" id="sg-skills-grid"></div>
+          <div id="sg-roadmap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: INTERVIEW PREP -->
+  <section class="page" id="page-interview">
+    <div class="page-header">
+      <h2>Interview <span class="accent">Prep</span></h2>
+      <p>Chain-of-thought prompting generates personalized interview questions with STAR frameworks.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <label class="field-label">Resume Text</label>
+        <textarea class="input-field" id="ip-resume" rows="6" placeholder="Paste your resume here..."></textarea>
+        <label class="field-label mt">Job Description</label>
+        <textarea class="input-field" id="ip-jd" rows="5" placeholder="Paste the job description..."></textarea>
+        <label class="field-label mt">Question Type</label>
+        <div class="chip-group" id="question-type-group">
+          <button class="chip active" data-type="behavioral">Behavioral</button>
+          <button class="chip" data-type="technical">Technical</button>
+          <button class="chip" data-type="situational">Situational</button>
+        </div>
+        <button class="btn-primary" id="btn-interview">
+          <span class="btn-icon">❓</span> Generate Questions
+        </button>
+      </div>
+      <div class="card">
+        <div class="loader" id="loader-ip" style="display:none">
+          <div class="loader-dots"><span></span><span></span><span></span></div>
+          <p>Generating interview questions…</p>
+        </div>
+        <div id="ip-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: AI REWRITER -->
+  <section class="page" id="page-rewrite">
+    <div class="page-header">
+      <h2>AI <span class="accent">Rewriter</span></h2>
+      <p>RAG-inspired context injection rewrites resume sections to match job requirements.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <label class="field-label">Resume Text</label>
+        <textarea class="input-field" id="rw-resume" rows="7" placeholder="Paste your resume here..."></textarea>
+        <label class="field-label mt">Job Description</label>
+        <textarea class="input-field" id="rw-jd" rows="5" placeholder="Paste the job description..."></textarea>
+        <label class="field-label mt">Section to Rewrite</label>
+        <select class="input-field" id="rw-section">
+          <option value="summary">Professional Summary</option>
+          <option value="skills">Skills Section</option>
+          <option value="experience">Work Experience</option>
+          <option value="entire resume">Entire Resume</option>
+        </select>
+        <button class="btn-primary" id="btn-rewrite">
+          <span class="btn-icon">↻</span> Rewrite Section
+        </button>
+      </div>
+      <div class="card">
+        <div class="loader" id="loader-rw" style="display:none">
+          <div class="loader-dots"><span></span><span></span><span></span></div>
+          <p>Rewriting with RAG context…</p>
+        </div>
+        <div id="rw-output" class="text-output" style="display:none"></div>
+        <button class="btn-secondary" id="btn-copy-rw" style="display:none">Copy to Clipboard</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: TONE ANALYSIS -->
+  <section class="page" id="page-sentiment">
+    <div class="page-header">
+      <h2>Tone &amp; Sentiment <span class="accent">Analysis</span></h2>
+      <p>NLG/NLU techniques analyze your resume's language, confidence, and readability.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <label class="field-label">Resume Text</label>
+        <textarea class="input-field" id="st-resume" rows="10" placeholder="Paste your resume here..."></textarea>
+        <button class="btn-primary" id="btn-sentiment">
+          <span class="btn-icon">◉</span> Analyze Tone
+        </button>
+      </div>
+      <div class="card">
+        <div class="loader" id="loader-st" style="display:none">
+          <div class="loader-dots"><span></span><span></span><span></span></div>
+          <p>Running NLP analysis…</p>
+        </div>
+        <div id="st-results" style="display:none">
+          <div class="tone-header">
+            <div class="tone-badge" id="st-tone-badge">—</div>
+            <div class="confidence-wrap">
+              <span class="field-label">Confidence Score</span>
+              <div class="conf-bar-wrap"><div class="conf-bar-fill" id="st-conf-bar"></div></div>
+              <span id="st-conf-pct">0%</span>
+            </div>
+          </div>
+          <div class="tone-stats" id="st-stats"></div>
+          <div id="st-suggestions"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/static/js/main.js"></script>
+</body>
+</html>
