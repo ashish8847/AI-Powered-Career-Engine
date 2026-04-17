@@ -200,18 +200,17 @@ __pycache__/
 | **University** | Chandigarh University, Mohali, Punjab |
 | **Session** | January 2026 – May 2026 |
 | **Student** | Ashish Sharma (UID: 25MCI10216) |
-| **Guide** | Ms. Harmanjot Kaur (E19510) |
 
 ### Syllabus Alignment
 
 | Feature | Course Reference |
 |---------|-----------------|
-| Resume Analyzer | ML Unit 2 — Evaluation Metrics, F1 Score |
-| Cover Letter Generator | GenAI Unit 2 — Zero-shot & Few-shot Prompting |
-| Skill Gap Analyzer | ML Unit 2 — Classification, Jaccard Index |
-| Interview Prep | GenAI Unit 2 — Chain-of-Thought Prompting |
-| AI Section Rewriter | GenAI Unit 3 — RAG (Context Injection) |
-| Tone Analyzer | GenAI Unit 1 — NLG/NLU, ML Unit 1 — Classification |
+| Resume Analyzer | Evaluation Metrics, F1 Score |
+| Cover Letter Generator | Zero-shot & Few-shot Prompting |
+| Skill Gap Analyzer | Classification, Jaccard Index |
+| Interview Prep | Chain-of-Thought Prompting |
+| AI Section Rewriter | RAG (Context Injection) |
+| Tone Analyzer | NLG/NLU, Classification |
 
 ---
 
