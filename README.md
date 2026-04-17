@@ -7,7 +7,6 @@
 ![Flask](https://img.shields.io/badge/Flask-2.3+-black?style=flat-square&logo=flask)
 ![LLaMA](https://img.shields.io/badge/LLaMA-3.1--8B-orange?style=flat-square)
 ![Groq](https://img.shields.io/badge/Groq-API-green?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-purple?style=flat-square)
 
 ---
 
@@ -240,19 +239,12 @@ Contributions are welcome! Feel free to:
 
 ---
 
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
----
-
 ## 👨‍💻 Author
 
 **Ashish Sharma**  
 MCA — AI & ML | Chandigarh University  
-📧 [your-email@example.com]  
-🔗 [linkedin.com/in/your-profile]  
-🐱 [github.com/your-username]
+📧 [sharma.ashish5647@gmail.com]  
+🐱 [github.com/ashish8847]
 
 ---
 
